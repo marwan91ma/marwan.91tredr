@@ -1,0 +1,50 @@
+name: MITS NEXUS Core CI
+
+on:
+  push:
+    branches:
+      - feature/mits-testing-center-bootstrap
+  pull_request:
+    branches:
+      - feature/mits-testing-center-bootstrap
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  nexus-unit-tests:
+    name: NEXUS core unit tests
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install test runner
+        run: python -m pip install --disable-pip-version-check pytest
+      - name: Compile NEXUS core
+        run: python -m compileall -q nexus tests/nexus
+      - name: Run NEXUS tests
+        run: python -m pytest -q tests/nexus
+
+  windows-core-check:
+    name: NEXUS Windows compatibility check
+    runs-on: windows-latest
+    timeout-minutes: 10
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install test runner
+        run: python -m pip install --disable-pip-version-check pytest
+      - name: Compile NEXUS core
+        run: python -m compileall -q nexus tests/nexus
+      - name: Run NEXUS tests
+        run: python -m pytest -q tests/nexus
