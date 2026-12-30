@@ -2,7 +2,7 @@ name: MITS V8 Alpha checks
 
 on:
   push:
-    branches: ["v8-alpha", "main"]
+    branches: ["v8-alpha", "main", "feature/bilingual-ui-alpha4"]
   pull_request:
     branches: ["main"]
 
