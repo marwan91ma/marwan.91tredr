@@ -27,6 +27,19 @@ jobs:
       - name: Run test suite
         run: pytest -q
 
+  market-data-tests:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Validate Pages Function syntax
+        run: node --check functions/api/market.js
+      - name: Test market data proxy with mocked provider
+        run: npm run test:market
+
   windows-smoke:
     runs-on: windows-latest
     timeout-minutes: 15
