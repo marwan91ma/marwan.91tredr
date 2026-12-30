@@ -26,8 +26,8 @@ function toast(s){const t=document.getElementById("toast");t.textContent=s;t.sty
 document.getElementById("riskInfo").onclick=()=>toast("التنفيذ مقفل افتراضياً. لا يوجد اتصال بحساب تداول.");
 document.getElementById("lang").onclick=()=>toast("الواجهة الحالية باللغة العربية.");
 
-const marketSymbols=["XAUUSD","EURUSD","GBPUSD","USDJPY"];
-const priceNames={XAUUSD:"الذهب / أونصة",EURUSD:"اليورو / الدولار",GBPUSD:"الإسترليني / الدولار",USDJPY:"الدولار / الين"};
+const marketSymbols=["XAUUSD","XAGUSD","EURUSD","GBPUSD","USDJPY"];
+const priceNames={XAUUSD:"الذهب / أونصة",XAGUSD:"الفضة / أونصة",EURUSD:"اليورو / الدولار",GBPUSD:"الإسترليني / الدولار",USDJPY:"الدولار / الين"};
 let priceTimer=null;
 function fmtPrice(v){if(v===null||v===undefined||!Number.isFinite(Number(v)))return "غير متاح";return Number(v).toLocaleString("en-US",{maximumFractionDigits:5})}
 function renderPrices(payload){
