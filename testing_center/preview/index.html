@@ -1,89 +1,27 @@
 <!doctype html>
-<html lang="en" dir="ltr">
+<html lang="ar" dir="rtl">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>MITS Testing Center Preview</title>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#090d16"><title>MITS NEXUS 2027 | Command Center</title>
 <style>
-:root{color-scheme:dark;font-family:system-ui;background:#10131a;color:#eef2f7}*{box-sizing:border-box}body{margin:0;padding:24px}main{max-width:1050px;margin:auto}.top,.toolbar{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}h1{font-size:clamp(1.5rem,4vw,2.3rem)}.muted{color:#9ba9bb}.pill{border:1px solid #3b4b61;border-radius:99px;padding:6px 11px}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:14px;margin:24px 0}.card,section{background:#191f2b;border:1px solid #2b3545;border-radius:16px;padding:18px}.value{font-size:1.3rem;font-weight:700;margin-top:10px}.warn{color:#f4c66b}.ok{color:#7ee0b1}.mock{min-height:140px;border:1px dashed #53647b;border-radius:12px;display:grid;place-items:center;text-align:center;padding:18px;color:#9ba9bb}button,select{background:#273449;color:white;border:1px solid #43536b;border-radius:9px;padding:10px;font:inherit}button{cursor:pointer}button:focus-visible,select:focus-visible{outline:2px solid #9fc3ff;outline-offset:3px}[dir=rtl] body{text-align:right}[dir=rtl] .top,[dir=rtl] .toolbar{flex-direction:row-reverse}[dir=rtl] select{direction:rtl}
-</style>
-</head>
-<body>
-<main>
-<header class="top">
-<div>
-<small>MITS V8 · <span data-i18n="previewLabel">DEVELOPMENT PREVIEW</span></small>
-<h1 data-i18n="heading">Testing Center</h1>
-<span class="muted" data-i18n="sampleNote">Sample data only · no broker connection</span>
-</div>
-<div class="toolbar">
-<select id="lang" aria-label="Language">
-<option value="en">English</option>
-<option value="ar">العربية</option>
-</select>
-<span class="pill" data-i18n="locked">Trading execution: LOCKED</span>
-</div>
-</header>
-<div class="grid">
-<div class="card"><span class="muted" data-i18n="buildStatus">Build status</span><div class="value warn" data-i18n="notConnected">Not connected</div></div>
-<div class="card"><span class="muted" data-i18n="commit">Commit</span><div class="value" data-i18n="previewShell">Preview shell</div></div>
-<div class="card"><span class="muted" data-i18n="pythonTests">Python tests</span><div class="value" data-i18n="awaitingCi">Awaiting CI</div></div>
-<div class="card"><span class="muted" data-i18n="windowsTests">Windows UI tests</span><div class="value" data-i18n="notRun">Not run</div></div>
-</div>
-<section>
-<h2 data-i18n="appPreview">Application preview</h2>
-<p class="muted" data-i18n="appPreviewNote">This is a responsive preview shell, not a live rendering of the Tkinter application.</p>
-<div class="mock" data-i18n="desktopCapture">Native desktop UI capture will appear after Windows UI automation is implemented.</div>
-</section>
-<section style="margin-top:16px">
-<h2 data-i18n="manualChecks">Manual smoke checks</h2>
-<div class="toolbar">
-<button id="ping" data-i18n="testInteraction">Test interaction</button>
-<button id="reset" data-i18n="reset">Reset</button>
-<span id="result" class="muted" aria-live="polite" data-i18n="notTested">No interaction tested yet.</span>
-</div>
-<p class="muted" data-i18n="safetyNote">Placeholder values only. No credentials, MT5 session, trading API, or order execution.</p>
-</section>
-</main>
+:root{color-scheme:dark;--bg:#090d16;--panel:#111a29;--panel2:#151f30;--line:#26344a;--muted:#91a0b6;--text:#edf3fc;--gold:#d9b66d;--green:#43d6a0;--red:#ff7185;--blue:#79a9ff}*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 75% -20%,#1d2d48 0,transparent 42%),var(--bg);color:var(--text);font-family:system-ui,-apple-system,"Segoe UI",sans-serif}button{font:inherit;color:inherit;cursor:pointer}.shell{max-width:1440px;margin:auto;padding:22px}.header{display:flex;align-items:center;justify-content:space-between;gap:16px;border-bottom:1px solid var(--line);padding:8px 0 20px}.brand{display:flex;align-items:center;gap:13px}.logo{width:46px;height:46px;border-radius:14px;background:linear-gradient(135deg,#e6c477,#8d6930);display:grid;place-items:center;color:#111;font-weight:900;font-size:22px;box-shadow:0 8px 30px #d9b66d33}.eyebrow{font-size:11px;letter-spacing:2px;color:var(--gold)}h1{font-size:21px;margin:2px 0}.sub,.muted{color:var(--muted)}.header-actions{display:flex;gap:9px;align-items:center;flex-wrap:wrap}.chip,.btn{border:1px solid var(--line);background:#121c2b;border-radius:12px;padding:10px 13px}.chip{font-size:12px}.locked{color:var(--gold);border-color:#80683c}.layout{display:grid;grid-template-columns:220px minmax(0,1fr);gap:18px;margin-top:20px}.nav,.panel,.metric{background:linear-gradient(145deg,#131e2e,#0f1725);border:1px solid var(--line);border-radius:17px}.nav{padding:12px;height:max-content;position:sticky;top:12px}.nav button{display:block;width:100%;text-align:right;border:0;background:transparent;padding:13px;border-radius:10px;color:var(--muted)}.nav button.active,.nav button:hover{background:#1d2b40;color:var(--text)}.nav small{display:block;padding:18px 12px 6px;color:#71829b}.main{min-width:0}.hero{display:flex;justify-content:space-between;align-items:flex-end;gap:15px;flex-wrap:wrap;margin:4px 0 18px}.hero h2{font-size:26px;margin:0 0 5px}.status{display:flex;gap:8px;align-items:center;color:var(--green);font-size:12px}.dot{width:8px;height:8px;border-radius:50%;background:var(--green);box-shadow:0 0 12px var(--green)}.metrics{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}.metric{padding:17px}.metric .label{color:var(--muted);font-size:12px}.metric strong{display:block;font-size:23px;margin:10px 0 4px}.metric em{font-size:11px;color:var(--gold);font-style:normal}.cols{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(260px,.85fr);gap:14px;margin-top:14px}.panel{padding:18px;min-width:0}.panel-head{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:15px}.panel h3{margin:0;font-size:15px}.tag{font-size:11px;border:1px solid var(--line);border-radius:99px;padding:5px 9px;color:var(--muted)}.chart{height:225px;border:1px solid #223148;border-radius:12px;background:linear-gradient(180deg,#13213788,#10182755);padding:10px}.chart svg{width:100%;height:100%}.legend{display:flex;gap:15px;color:var(--muted);font-size:11px;margin-top:10px}.legend span:before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--gold);margin-left:6px}.rows{display:grid;gap:10px}.rowline{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:11px 0;border-bottom:1px solid #202d40;font-size:13px}.rowline:last-child{border:0}.green{color:var(--green)}.gold{color:var(--gold)}.red{color:var(--red)}.strategy{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px;border:1px solid var(--line);border-radius:12px;margin-top:9px}.strategy b{font-size:13px}.strategy small{display:block;color:var(--muted);margin-top:4px}.switch{background:#203047;border:1px solid #344862;border-radius:99px;padding:4px 10px;font-size:11px}.footer{margin:18px 0 4px;color:#77869c;font-size:11px;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}.notice{margin-top:14px;padding:13px 15px;border:1px solid #695633;background:#2a2418;border-radius:12px;color:#e6c77f;font-size:12px;line-height:1.7}.mobile-menu{display:none}.toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:#203047;border:1px solid #435a78;border-radius:12px;padding:12px 18px;display:none;z-index:5}
+@media(max-width:850px){.shell{padding:15px}.layout{grid-template-columns:1fr}.nav{position:static;display:flex;overflow:auto;gap:4px;padding:7px}.nav button{white-space:nowrap;width:auto;padding:10px}.nav small{display:none}.metrics{grid-template-columns:repeat(2,minmax(0,1fr))}.cols{grid-template-columns:1fr}.hero h2{font-size:22px}.header{align-items:flex-start}.header-actions{justify-content:flex-end}}@media(max-width:430px){.metric strong{font-size:20px}.chip{padding:8px;font-size:10px}.logo{width:40px;height:40px}}
+</style></head>
+<body><div class="shell">
+<header class="header"><div class="brand"><div class="logo">N</div><div><div class="eyebrow">MARWAN INTELLIGENCE SYSTEMS</div><h1>MITS NEXUS <span class="gold">2027</span></h1><div class="sub" style="font-size:11px">Autonomous Trading Research & Control</div></div></div><div class="header-actions"><span class="chip">● DEMO LAB</span><span class="chip locked">🔒 LIVE EXECUTION LOCKED</span><button class="btn" id="lang">العربية</button></div></header>
+<div class="layout"><aside class="nav"><small>مساحة العمل</small><button class="active" data-view="overview">◈ نظرة عامة</button><button data-view="market">⌁ ذكاء السوق</button><button data-view="strategies">▤ الاستراتيجيات</button><button data-view="risk">⛨ حاكم المخاطر</button><button data-view="research">⌘ البحث الكمي</button><small>النظام</small><button data-view="tests">✓ مركز الاختبارات</button><button data-view="settings">⚙ الإعدادات</button></aside>
+<main class="main"><div class="hero"><div><div class="eyebrow">COMMAND CENTER / OVERVIEW</div><h2 id="pageTitle">مركز القيادة</h2><div class="sub" id="pageSub">صورة تشغيلية موحدة — بيانات محاكاة للعرض فقط</div></div><div class="status"><i class="dot"></i> النواة المحلية: غير متصلة <span class="tag">PREVIEW BUILD</span></div></div>
+<section class="metrics"><article class="metric"><div class="label">الأداة النشطة</div><strong>XAUUSD</strong><em>ذهب · رمز تجريبي</em></article><article class="metric"><div class="label">حالة السوق</div><strong class="gold">متذبذب</strong><em>Regime · Simulated</em></article><article class="metric"><div class="label">اتجاه النموذج</div><strong>محايد</strong><em>لا توجد توصية تداول</em></article><article class="metric"><div class="label">حالة المخاطر</div><strong class="green">آمن</strong><em>لا توجد أوامر مفتوحة</em></article></section>
+<div class="cols"><section class="panel"><div class="panel-head"><h3>خريطة حركة السوق · XAUUSD</h3><span class="tag">OHLC MOCK DATA</span></div><div class="chart"><svg viewBox="0 0 700 210" preserveAspectRatio="none" role="img" aria-label="رسم بياني تجريبي"><defs><linearGradient id="area" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#d9b66d" stop-opacity=".25"/><stop offset="1" stop-color="#d9b66d" stop-opacity="0"/></linearGradient></defs><g stroke="#29384d" stroke-width="1"><path d="M0 35H700M0 85H700M0 135H700M0 185H700"/></g><path d="M0 145 L40 130 75 138 110 105 145 116 180 88 215 101 250 75 285 90 320 65 355 83 390 52 425 68 460 44 495 72 530 60 565 89 600 68 635 77 670 49 700 57 L700 210H0Z" fill="url(#area)"/><path d="M0 145 L40 130 75 138 110 105 145 116 180 88 215 101 250 75 285 90 320 65 355 83 390 52 425 68 460 44 495 72 530 60 565 89 600 68 635 77 670 49 700 57" fill="none" stroke="#d9b66d" stroke-width="3" vector-effect="non-scaling-stroke"/><path d="M0 160H700" stroke="#79a9ff" stroke-dasharray="5 6" opacity=".5"/></svg></div><div class="legend"><span>السعر التجريبي</span><span style="color:var(--blue)">مستوى مرجعي</span></div><div class="notice">هذه حركة مولّدة للعرض وليست أسعار سوق حقيقية. لن يتم استخدامها لاتخاذ قرار أو إرسال أمر.</div></section>
+<section class="panel"><div class="panel-head"><h3>مراقبة المحركات</h3><span class="tag">SYSTEM HEALTH</span></div><div class="rows"><div class="rowline"><span>Market Data Engine</span><b class="gold">بانتظار الاتصال</b></div><div class="rowline"><span>Regime Detector</span><b class="gold">محاكاة</b></div><div class="rowline"><span>Strategy Engine</span><b class="gold">محاكاة</b></div><div class="rowline"><span>Risk Governor</span><b class="green">قفل افتراضي</b></div><div class="rowline"><span>Execution Gateway</span><b class="red">معطّل</b></div><div class="rowline"><span>Audit & Telemetry</span><b class="gold">بانتظار التهيئة</b></div></div></section></div>
+<div class="cols"><section class="panel"><div class="panel-head"><h3>مختبر الاستراتيجيات</h3><span class="tag">RESEARCH ONLY</span></div><div class="strategy"><div><b>Momentum Expansion</b><small>اختبار فرضية الزخم</small></div><span class="switch">غير مفعّلة</span></div><div class="strategy"><div><b>Structure & Pullback</b><small>بنية السعر والتصحيح</small></div><span class="switch">غير مفعّلة</span></div><div class="strategy"><div><b>Volatility Breakout</b><small>اختراق نطاق التذبذب</small></div><span class="switch">غير مفعّلة</span></div></section>
+<section class="panel"><div class="panel-head"><h3>بوابة المخاطر</h3><span class="tag">SAFETY FIRST</span></div><div class="rowline"><span>السماح بالتنفيذ</span><b class="red">مرفوض</b></div><div class="rowline"><span>وضع الحساب</span><b>غير متصل</b></div><div class="rowline"><span>حد الخسارة اليومي</span><b>غير مضبوط</b></div><div class="rowline"><span>فحص صلاحية البيانات</span><b class="gold">بانتظار البيانات</b></div><button class="btn" id="riskInfo" style="width:100%;margin-top:12px">عرض سياسة الحماية</button></section></div>
+<div class="footer"><span>MITS NEXUS 2027 · DEVELOPMENT PREVIEW</span><span>لا اتصال وسيط · لا أسعار مباشرة · لا تنفيذ تداول</span></div>
+</main></div></div><div class="toast" id="toast"></div>
 <script>
-const translations={
- en:{
-  previewLabel:"DEVELOPMENT PREVIEW",heading:"Testing Center",sampleNote:"Sample data only · no broker connection",locked:"Trading execution: LOCKED",
-  buildStatus:"Build status",notConnected:"Not connected",commit:"Commit",previewShell:"Preview shell",pythonTests:"Python tests",awaitingCi:"Awaiting CI",windowsTests:"Windows UI tests",notRun:"Not run",
-  appPreview:"Application preview",appPreviewNote:"This is a responsive preview shell, not a live rendering of the Tkinter application.",desktopCapture:"Native desktop UI capture will appear after Windows UI automation is implemented.",
-  manualChecks:"Manual smoke checks",testInteraction:"Test interaction",reset:"Reset",notTested:"No interaction tested yet.",interactionPassed:"Local interaction test passed.",safetyNote:"Placeholder values only. No credentials, MT5 session, trading API, or order execution."
- },
- ar:{
-  previewLabel:"معاينة التطوير",heading:"مركز الاختبار",sampleNote:"بيانات تجريبية فقط · لا يوجد اتصال بالوسيط",locked:"تنفيذ التداول: مقفل",
-  buildStatus:"حالة البناء",notConnected:"غير متصل",commit:"الإيداع البرمجي",previewShell:"واجهة معاينة أولية",pythonTests:"اختبارات Python",awaitingCi:"بانتظار CI",windowsTests:"اختبارات واجهة Windows",notRun:"لم تُنفّذ",
-  appPreview:"معاينة التطبيق",appPreviewNote:"هذه واجهة معاينة متجاوبة، وليست عرضاً مباشراً لتطبيق Tkinter.",desktopCapture:"ستظهر صورة واجهة سطح المكتب بعد تنفيذ أتمتة اختبارات Windows.",
-  manualChecks:"اختبارات يدوية سريعة",testInteraction:"اختبار التفاعل",reset:"إعادة ضبط",notTested:"لم يتم اختبار التفاعل بعد.",interactionPassed:"نجح اختبار التفاعل المحلي.",safetyNote:"قيم تجريبية فقط. لا توجد بيانات اعتماد أو جلسة MT5 أو واجهة تداول أو تنفيذ أوامر."
- }
-};
-const lang=document.getElementById('lang');
-const result=document.getElementById('result');
-function applyLanguage(code){
- const dict=translations[code]||translations.en;
- document.documentElement.lang=code;
- document.documentElement.dir=code==='ar'?'rtl':'ltr';
- document.querySelectorAll('[data-i18n]').forEach(el=>{
-  const key=el.dataset.i18n;
-  if(dict[key]) el.textContent=dict[key];
- });
- document.title=code==='ar'?'معاينة مركز اختبار MITS':'MITS Testing Center Preview';
-}
-lang.addEventListener('change',()=>applyLanguage(lang.value));
-document.getElementById('ping').addEventListener('click',()=>{
- const dict=translations[lang.value]||translations.en;
- result.textContent=dict.interactionPassed;
- result.className='ok';
-});
-document.getElementById('reset').addEventListener('click',()=>{
- const dict=translations[lang.value]||translations.en;
- result.textContent=dict.notTested;
- result.className='muted';
-});
-applyLanguage('en');
-</script>
-</body>
-</html>
+const titleMap={overview:"مركز القيادة",market:"ذكاء السوق",strategies:"مختبر الاستراتيجيات",risk:"حاكم المخاطر",research:"البحث الكمي",tests:"مركز الاختبارات",settings:"إعدادات النظام"};
+document.querySelectorAll("[data-view]").forEach(b=>b.addEventListener("click",()=>{document.querySelectorAll("[data-view]").forEach(x=>x.classList.remove("active"));b.classList.add("active");document.getElementById("pageTitle").textContent=titleMap[b.dataset.view];document.getElementById("pageSub").textContent=b.dataset.view==="overview"?"صورة تشغيلية موحدة — بيانات محاكاة للعرض فقط":"هذه الوحدة في خارطة التطوير؛ لا تعرض نتائج تشغيل فعلية.";toast("تم فتح قسم "+titleMap[b.dataset.view]+" — وضع المعاينة");}));
+function toast(s){const t=document.getElementById("toast");t.textContent=s;t.style.display="block";clearTimeout(window.__t);window.__t=setTimeout(()=>t.style.display="none",2400)}
+document.getElementById("riskInfo").onclick=()=>toast("التنفيذ مقفل افتراضياً. لا يوجد اتصال بحساب تداول.");
+document.getElementById("lang").onclick=()=>toast("الواجهة الحالية باللغة العربية.");
+</script></body></html>
