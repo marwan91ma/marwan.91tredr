@@ -70,6 +70,7 @@ from zoneinfo import ZoneInfo
 from pathlib import Path
 import tkinter as tk
 from tkinter import ttk, scrolledtext, filedialog, messagebox
+from i18n import LanguageManager, translate_text
 
 # ===================================================================
 # 2. الإعدادات الثابتة - النسخة المحسنة (من v5.0)
@@ -5189,6 +5190,9 @@ class DashboardV8(Dashboard):
         self._scroll_targets = {}
         self._scroll_after_ids = {}
         self._scroll_wheel_remainder = 0.0
+        self.language_manager = LanguageManager(V8_DATA_DIR / "ui_settings.json")
+        self._language_original_text = {}
+        self._language_original_tabs = {}
 
         # Pack the news footer first so Tk reserves its height at the bottom.
         # The Notebook is created afterwards and fills only the remaining area.
@@ -5227,6 +5231,74 @@ class DashboardV8(Dashboard):
             scenario_btn.pack(side="left", padx=2)
         except:
             pass
+        self._setup_language_control()
+        self._apply_language(self.language_manager.get_language())
+
+    def _setup_language_control(self):
+        language_frame = ttk.Frame(self.control_frame)
+        language_frame.grid(row=1, column=0, columnspan=8, sticky="e", padx=5, pady=(6, 0))
+        ttk.Label(language_frame, text="Language").pack(side="left", padx=(0, 6))
+        self.language_choice = tk.StringVar(value=self.language_manager.get_language())
+        selector = ttk.Combobox(
+            language_frame, textvariable=self.language_choice, state="readonly",
+            values=("en", "ar"), width=8
+        )
+        selector.pack(side="left")
+        selector.bind("<<ComboboxSelected>>", self._on_language_selected)
+        self.language_selector = selector
+
+    def _on_language_selected(self, _event=None):
+        language = self.language_choice.get()
+        try:
+            self.language_manager.set_language(language)
+        except ValueError:
+            return
+        self._apply_language(language)
+
+    def _apply_language(self, language):
+        self.root.title(translate_text("MITS V8 Alpha — Quantitative Autonomous Core", language))
+        for widget in self._walk_widgets(self.root):
+            try:
+                keys = widget.keys()
+                if "text" in keys:
+                    current = str(widget.cget("text"))
+                    if widget not in self._language_original_text:
+                        self._language_original_text[widget] = current
+                    original = self._language_original_text[widget]
+                    widget.configure(text=translate_text(original, language))
+                if "textvariable" in keys:
+                    variable_name = str(widget.cget("textvariable") or "")
+                    if variable_name:
+                        try:
+                            current_value = str(self.root.getvar(variable_name))
+                            if variable_name not in self._language_original_text:
+                                self._language_original_text[variable_name] = current_value
+                            original_value = self._language_original_text[variable_name]
+                            self.root.setvar(variable_name, translate_text(original_value, language))
+                        except tk.TclError:
+                            pass
+                if "justify" in keys and widget.winfo_class() in {"Label", "TLabel", "Message"}:
+                    widget.configure(justify="left" if language == "en" else "right")
+            except (tk.TclError, TypeError):
+                continue
+        for widget in self._walk_widgets(self.root):
+            if isinstance(widget, ttk.Notebook):
+                for tab_id in widget.tabs():
+                    try:
+                        current = str(widget.tab(tab_id, "text"))
+                        if (widget, tab_id) not in self._language_original_tabs:
+                            self._language_original_tabs[(widget, tab_id)] = current
+                        original = self._language_original_tabs[(widget, tab_id)]
+                        widget.tab(tab_id, text=translate_text(original, language))
+                    except tk.TclError:
+                        pass
+        self.language_choice.set(language)
+
+    @staticmethod
+    def _walk_widgets(parent):
+        for child in parent.winfo_children():
+            yield child
+            yield from DashboardV8._walk_widgets(child)
 
     def _build_gold_intelligence_tab(self):
         outer = ttk.Frame(self.gold_tab, padding=14)
